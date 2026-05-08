@@ -1,0 +1,130 @@
+﻿Use cWebView.pkg
+Use cWebPanel.pkg
+Use cWebForm.pkg
+Use cWebButton.pkg
+Use cWebGroup.pkg
+Use cWebSpacer.pkg
+Use cWebHtmlBox.pkg
+Use cWebMenuGroup.pkg
+Use cWebMenuItem.pkg
+Use cWebLabel.pkg
+Use cWebList.pkg
+Use cWebColumn.pkg
+Use SelectEntrenador.wo
+Use SelectJugador.wo
+Use SelectEquipo.wo
+Use SelectLiga.wo
+Use SelectPosicion.wo
+
+Object oDashboard is a cWebView
+
+    // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  
+    // Add a DDO Structure 
+    //
+    // There is no need to synchronize a DD structure on the client so we do
+    // not set the Server property or send ADDOStructure. We will simply use
+    // DDO's to mine data and generate HTML for our cWebHTMLBox objects.
+    // It is the HTML in these objects that is sent to the client each time 
+    // this page is shown.
+    //
+    // Also, it is important for the drill-down Navigation interface that we
+    // do not set the Server property to some DDO because this will affect 
+    // constraints in the next view that we navigate to.
+    // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+
+    Set piMaxWidth to 1024
+    
+    Set psCaption to "Dashboard"
+    Set peViewType to vtUndefined
+    Set pbShowCaption to False
+    Set psCSSClass to "Dashboard"
+    
+    Object oWebMainPanel is a cWebPanel
+        Set piColumnCount to 24
+        
+        // - - - - - - - - - - - - - - -
+        // Main Panel's Responsive Rules
+        // - - - - - - - - - - - - - - -
+        WebSetResponsive piColumnCount rmMobile to 1
+        WebSetResponsive piColumnCount rmTabletPortrait to 16
+    
+        Object oTiles_grp is a cWebGroup
+            Set piColumnSpan to 8
+            Set pbShowBorder to False
+            Set pbShowCaption to False
+            Set piColumnCount to 12
+            
+            Set psCSSClass to "TilesGroup"
+    
+            Object oWelcomeTile is a cWebHtmlBox
+                Set piColumnSpan to 6
+                Set psCSSClass to "Tile Light"
+                Set psHtml to '<div Class="WebCon_Sizer"><div class="Tile_Title">Welcome</div><div Class="Tile_Subtitle">--</div></div>'
+    
+                Procedure OnLoad
+                    Send UpdateHTML ('<div class="WebCon_Sizer">' + ;
+                                     '<div class="Tile_Title">Welcome</div>' +;
+                                     '<div class="Tile_Subtitle">' - htmlEncode(psUserName(ghoWebSessionManager)) - '</div>' +;
+                                     '</div>')
+                End_Procedure
+                
+            End_Object
+    
+      // --- BOTÓN ENTRENADORES ---
+Object oEntrenadoresBtn is a cWebButton
+    Set psCaption to "VER ENTRENADORES"
+    Set piColumnSpan to 12
+    Set piHeight to 100
+    Procedure OnClick
+        Send Show of oSelectEntrenador
+    End_Procedure
+End_Object
+
+// --- BOTÓN JUGADORES ---
+Object oJugadoresBtn is a cWebButton
+    Set psCaption to "VER JUGADORES"
+    Set piColumnSpan to 12
+    Set piHeight to 100
+    Procedure OnClick
+        Send Show of oSelectJugador
+    End_Procedure
+End_Object
+
+// --- BOTÓN EQUIPOS ---
+Object oEquiposBtn is a cWebButton
+    Set psCaption to "VER EQUIPOS"
+    Set piColumnSpan to 12
+    Set piHeight to 100
+    Procedure OnClick
+        Send Show of oSelectEquipo
+    End_Procedure
+End_Object
+
+// --- BOTÓN LIGAS ---
+Object oLigasBtn is a cWebButton
+    Set psCaption to "VER LIGAS"
+    Set piColumnSpan to 12
+    Set piHeight to 100
+    Procedure OnClick
+        Send Show of oSelectLiga
+    End_Procedure
+End_Object
+
+// --- BOTÓN POSICIONES ---
+Object oPosicionesBtn is a cWebButton
+    Set psCaption to "VER POSICIONES"
+    Set piColumnSpan to 12
+    Set piHeight to 100
+    Procedure OnClick
+        Send Show of oSelectPosicion
+    End_Procedure
+End_Object
+        End_Object
+    
+    End_Object
+    
+    Procedure OnBeforeShow
+        // Each time this view is shown we will update the appropriate information.
+    End_Procedure
+
+End_Object
