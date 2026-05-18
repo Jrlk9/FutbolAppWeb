@@ -188,11 +188,29 @@ Object oWebApp is a cWebApp
     Use WebResourceManager.wo
     
     Use Dashboard.wo
-    Use SelectEntrenador.wo
-    Use Selectjugador.wo
+
+    // Zoom views primero (los Select los referencian)
+    Use ZoomLiga.wo
+    Use ZoomPosicion.wo
+    Use ZoomEntrenador.wo
+
+    // Selectposicion antes que Selectjugador (Selectjugador lo referencia)
     Use Selectposicion.wo
-    Use Selectequipo.wo
+
+    // Selectliga antes que Selectequipo (Selectliga lo referencia)
     Use Selectliga.wo
+
+    // Selectequipo antes que ZoomEquipo y Selectjugador (ambos lo referencian)
+    Use Selectequipo.wo
+    Use ZoomEquipo.wo
+
+    // Selectjugador referencia Selectposicion (ya cargado)
+    Use Selectjugador.wo
+    Use ZoomJugador.wo
+
+    Use SelectEntrenador.wo
+    Use ZoomEntrenador.wo
+
     Set phoDefaultView to oDashboard
 
 End_Object

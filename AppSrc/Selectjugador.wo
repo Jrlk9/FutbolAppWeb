@@ -12,6 +12,7 @@ Use cWebColumn.pkg
 Use cligaDataDictionary.dd
 Use cequipoDataDictionary.dd
 Use cjugadorDataDictionary.dd
+Use Selectposicion.wo
 
 Object oSelectjugador is a cWebView
     Set psCaption to "Selectjugador"
@@ -25,15 +26,15 @@ Object oSelectjugador is a cWebView
     End_Object 
 
     Object oequipo_DD is a cequipoDataDictionary
-        Set DDO_Server To oliga_DD
+        Set DDO_Server to oliga_DD
     End_Object 
 
     Object ojugador_DD is a cjugadorDataDictionary
-        Set DDO_Server To oequipo_DD
+        Set DDO_Server to oequipo_DD
     End_Object 
 
-    Set Main_DD To ojugador_DD
-    Set Server  To ojugador_DD
+    Set Main_DD to ojugador_DD
+    Set Server  to ojugador_DD
 
 
     Object oList is a cWebList
@@ -71,8 +72,7 @@ Object oSelectjugador is a cWebView
             Set psBtnCssClass to "WebButtonIcon WebIcon_Info"
             Set peAlign to alignRight
 
-// ToDo: Fill in the from-main Zoom view object name for navigate forward
-//            WebRegisterPath ntNavigateForward oZoomView
+            WebRegisterPath ntNavigateForward oZoomJugador
 
             Procedure OnClick
                 Send NavigatePath
@@ -84,8 +84,8 @@ Object oSelectjugador is a cWebView
 
         End_Object 
 
-// ToDo: Fill in the from-parent child Select view object name for navigate forward
-//        WebRegisterPath ntNavigateForward oSelectView
+        // Ejercicio 4: al hacer clic en un jugador sin contexto, navega a sus posiciones
+        WebRegisterPath ntNavigateForward oSelectposicion
 
         Procedure OnRowClick String sRowId
             tWebNavigateData NavigateData
@@ -93,9 +93,7 @@ Object oSelectjugador is a cWebView
 
             Case Begin
                 Case (NavigateData.eNavigateType = nfFromParent)
-// ToDo: Fill in the from-parent child Select view object name for navigate forward
-Error DFERR_PROGRAM "NavigateForward to this from-parent child Select view not yet defined"
-//                    Send NavigateForward of oSelectView Self
+                    Send NavigateClose Self
                     Case Break
 
                 Case (NavigateData.eNavigateType = nfFromChild)
@@ -106,10 +104,8 @@ Error DFERR_PROGRAM "NavigateForward to this from-parent child Select view not y
                     Send NavigateClose Self
                     Case Break
 
-                Case Else // must be nfUndefined
-// ToDo: Fill in the from-parent child Select view object name for navigate forward
-Error DFERR_PROGRAM "NavigateForward to this from-parent child Select view not yet defined"
-//                    Send NavigateForward of oSelectView Self
+                Case Else // nfUndefined: navegar a posiciones
+                    Send NavigateForward of oSelectposicion Self
 
             Case End
         End_Procedure
@@ -136,8 +132,7 @@ Error DFERR_PROGRAM "NavigateForward to this from-parent child Select view not y
             Set psCSSClass to "WebClearMenuItem"
             Set psCaption to "New"
 
-// ToDo: Fill in the from-main Zoom view object name for navigate forward
-//            WebRegisterPath ntNavigateForward oZoomView
+            WebRegisterPath ntNavigateForward oZoomJugador
 
             Procedure OnClick
                 Send NavigatePath
@@ -147,7 +142,25 @@ Error DFERR_PROGRAM "NavigateForward to this from-parent child Select view not y
                 Move True to NavigateData.bNewRecord
             End_Procedure
 
-        End_Object 
+        End_Object
+
+        // Ejercicio 4: botón para ver la posición del jugador seleccionado
+        Object oVerPosicionButton is a cWebMenuItem
+            Set psCSSClass to "WebIcon_Arrow_Right"
+            Set psCaption to "Ver Posición"
+
+            WebRegisterPath ntNavigateForward oSelectposicion
+
+            Procedure OnClick
+                Send NavigatePath
+            End_Procedure
+
+            Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
+                Move nfFromMain to NavigateData.eNavigateType
+            End_Procedure
+
+        End_Object
+
     End_Object 
 
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject

@@ -10,6 +10,7 @@ Use cWebColumnButton.pkg
 Use cWebColumn.pkg
 
 Use cligaDataDictionary.dd
+Use Selectequipo.wo
 
 Object oSelectliga is a cWebView
     Set psCaption to "Selectliga"
@@ -22,8 +23,8 @@ Object oSelectliga is a cWebView
     Object oliga_DD is a cligaDataDictionary
     End_Object 
 
-    Set Main_DD To oliga_DD
-    Set Server  To oliga_DD
+    Set Main_DD to oliga_DD
+    Set Server  to oliga_DD
 
 
     Object oList is a cWebList
@@ -61,8 +62,7 @@ Object oSelectliga is a cWebView
             Set psBtnCssClass to "WebButtonIcon WebIcon_Info"
             Set peAlign to alignRight
 
-// ToDo: Fill in the from-main Zoom view object name for navigate forward
-//            WebRegisterPath ntNavigateForward oZoomView
+            WebRegisterPath ntNavigateForward oZoomLiga
 
             Procedure OnClick
                 Send NavigatePath
@@ -74,8 +74,8 @@ Object oSelectliga is a cWebView
 
         End_Object 
 
-// ToDo: Fill in the from-parent child Select view object name for navigate forward
-//        WebRegisterPath ntNavigateForward oSelectView
+        // Ejercicio 3b: al hacer clic en una liga sin contexto, navega directo a sus equipos
+        WebRegisterPath ntNavigateForward oSelectequipo
 
         Procedure OnRowClick String sRowId
             tWebNavigateData NavigateData
@@ -83,9 +83,7 @@ Object oSelectliga is a cWebView
 
             Case Begin
                 Case (NavigateData.eNavigateType = nfFromParent)
-// ToDo: Fill in the from-parent child Select view object name for navigate forward
-Error DFERR_PROGRAM "NavigateForward to this from-parent child Select view not yet defined"
-//                    Send NavigateForward of oSelectView Self
+                    Send NavigateClose Self
                     Case Break
 
                 Case (NavigateData.eNavigateType = nfFromChild)
@@ -96,10 +94,8 @@ Error DFERR_PROGRAM "NavigateForward to this from-parent child Select view not y
                     Send NavigateClose Self
                     Case Break
 
-                Case Else // must be nfUndefined
-// ToDo: Fill in the from-parent child Select view object name for navigate forward
-Error DFERR_PROGRAM "NavigateForward to this from-parent child Select view not yet defined"
-//                    Send NavigateForward of oSelectView Self
+                Case Else // nfUndefined: navegar directamente a los equipos de esta liga
+                    Send NavigateForward of oSelectequipo Self
 
             Case End
         End_Procedure
@@ -126,8 +122,7 @@ Error DFERR_PROGRAM "NavigateForward to this from-parent child Select view not y
             Set psCSSClass to "WebClearMenuItem"
             Set psCaption to "New"
 
-// ToDo: Fill in the from-main Zoom view object name for navigate forward
-//            WebRegisterPath ntNavigateForward oZoomView
+            WebRegisterPath ntNavigateForward oZoomLiga
 
             Procedure OnClick
                 Send NavigatePath
@@ -137,7 +132,25 @@ Error DFERR_PROGRAM "NavigateForward to this from-parent child Select view not y
                 Move True to NavigateData.bNewRecord
             End_Procedure
 
-        End_Object 
+        End_Object
+
+        // Ejercicio 3a: botón para ver los equipos de la liga seleccionada
+        Object oVerEquiposButton is a cWebMenuItem
+            Set psCSSClass to "WebIcon_Arrow_Right"
+            Set psCaption to "Ver Equipos"
+
+            WebRegisterPath ntNavigateForward oSelectequipo
+
+            Procedure OnClick
+                Send NavigatePath
+            End_Procedure
+
+            Procedure OnGetNavigateForwardData tWebNavigateData ByRef NavigateData Handle hoToView
+                Move nfFromParent to NavigateData.eNavigateType
+            End_Procedure
+
+        End_Object
+
     End_Object 
 
     Procedure OnNavigateForward tWebNavigateData NavigateData Integer hoInvokingView Integer hoInvokingObject
