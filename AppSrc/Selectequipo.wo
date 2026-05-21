@@ -45,10 +45,10 @@ Object oSelectequipo is a cWebView
             Set piWidth to 1201
         End_Object 
 
-        Object oligaID is a cWebColumn
-            Entry_Item liga.ID
-            Set psCaption to "equipo.LigaID"
-            Set piWidth to 100
+        Object oligaNombre is a cWebColumn
+            Entry_Item liga.Nombre
+            Set psCaption to "Liga"
+            Set piWidth to 400
         End_Object 
 
         Object oDetailButton is a cWebColumnButton
@@ -77,6 +77,9 @@ Object oSelectequipo is a cWebView
             Get GetNavigateData to NavigateData
 
             Case Begin
+                // nfFromParent: venimos desde Selectliga con "Ver Equipos"
+                // La lista ya está filtrada por la liga gracias al DDO_Server
+                // Al hacer clic en un equipo lo seleccionamos y cerramos
                 Case (NavigateData.eNavigateType = nfFromParent)
                     Send NavigateClose Self
                     Case Break
@@ -89,7 +92,7 @@ Object oSelectequipo is a cWebView
                     Send NavigateClose Self
                     Case Break
 
-                Case Else // nfUndefined
+                Case Else // nfUndefined: drilldown normal
                     Send NavigateClose Self
 
             Case End
@@ -136,20 +139,21 @@ Object oSelectequipo is a cWebView
 
         Case Begin
             Case (NavigateData.eNavigateType = nfFromParent)
-                // If from parent, this is a constrained drill down
+                // Venimos desde Selectliga: la lista se filtra automáticamente
+                // por la liga gracias al DDO_Server (oliga_DD -> oequipo_DD)
+                // Ocultamos New porque estamos en modo selección de hijo
+                WebSet pbRender of oNewButton to False
                 Case Break
 
             Case (NavigateData.eNavigateType = nfFromChild)
-                // If from child, this is a probably a parent lookup from a Zoom
                 Case Break
 
             Case (NavigateData.eNavigateType = nfFromMain)
-                // If from main, this is a probably a main-file lookup from a Zoom
                 WebSet pbRender of oDetailButton to False
                 Case Break
 
-            Case Else // must be nfUndefined
-                // This may be the start of a drilldown query or this may be used for some kind of custom query.
+            Case Else // nfUndefined
+                // Inicio de drilldown normal desde el Dashboard
 
         Case End
 
