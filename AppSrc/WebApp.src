@@ -107,6 +107,28 @@ Object oWebApp is a cWebApp
                                 Send NavigatePath
                         End_Procedure
                     End_Object
+
+                    Object oSelectCodeTypeItem1 is a cWebMenuItem
+                        Set psCaption to "SelectCodeType"
+
+                        WebRegisterPath ntNavigateBegin oSelectCodeType
+
+                        Procedure OnClick
+                            Forward Send OnClick
+                                Send NavigatePath
+                        End_Procedure
+                    End_Object
+
+                    Object oZoomCodeMastItem1 is a cWebMenuItem
+                        Set psCaption to "ZoomCodeMast"
+
+                        WebRegisterPath ntNavigateBegin oZoomCodeMast
+
+                        Procedure OnClick
+                            Forward Send OnClick
+                                Send NavigatePath
+                        End_Procedure
+                    End_Object
                 End_Object
 
                 Object oSignOut_itm is a cWebMenuItem
@@ -210,7 +232,11 @@ Object oWebApp is a cWebApp
 
     Use SelectEntrenador.wo
     Use ZoomEntrenador.wo
-
+    Use SelectCodeType.wo
+    Use ZoomCodeMast.wo
+    Use SelectCodeType.wo
+    Use ZoomCodeMast.wo
+    
     Set phoDefaultView to oDashboard
 
 End_Object
